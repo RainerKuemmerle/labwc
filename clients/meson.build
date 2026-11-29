@@ -65,5 +65,12 @@ if get_option('labnag').allowed()
   )
 endif
 
+labmsg = executable(
+  'labmsg',
+  files('labmsg.c'),
+  dependencies: [jsonc],
+  install: true,
+)
+
 clients = files('lab-sensible-terminal')
 install_data(clients, install_dir: get_option('bindir'))

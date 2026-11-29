@@ -41,3 +41,13 @@ foreach t : tests
     is_parallel: false,
   )
 endforeach
+
+test(
+  'ipc-client',
+  executable(
+    'test_ipc-client',
+    sources: 'ipc-client.c',
+  ),
+  args: [labmsg],
+  is_parallel: false,
+)

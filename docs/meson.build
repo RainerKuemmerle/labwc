@@ -9,6 +9,7 @@ if scdoc.found()
     'labwc-theme.5',
     'labwc-philosophy.7',
     'labnag.1',
+    'labmsg.1',
   ]
   foreach manpage : manpages
     markdown = manpage + '.scd'

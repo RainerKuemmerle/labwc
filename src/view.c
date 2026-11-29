@@ -19,6 +19,7 @@
 #include "cycle.h"
 #include "foreign-toplevel/foreign.h"
 #include "input/keyboard.h"
+#include "ipc.h"
 #include "labwc.h"
 #include "menu/menu.h"
 #include "output.h"
@@ -580,6 +581,9 @@ view_moved(struct view *view)
 	if (rc.resize_indicator && server.grabbed_view == view) {
 		resize_indicator_update(view);
 	}
+	if (view->mapped && view->been_mapped) {
+		ipc_event_window_geometry(view, &view->current);
+	}
 }
 
 void
@@ -588,6 +592,9 @@ view_move_resize(struct view *view, struct wlr_box geo)
 	assert(view);
 	if (view->impl->configure) {
 		view->impl->configure(view, geo);
+	}
+	if (view->mapped) {
+		ipc_event_window_geometry(view, &view->pending);
 	}
 
 	/*

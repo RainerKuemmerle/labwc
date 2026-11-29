@@ -72,6 +72,7 @@ struct rcxml {
 	/* from command line */
 	char *config_dir;
 	char *config_file;
+	char *loaded_config_file;
 	bool merge_config;
 
 	/* core */

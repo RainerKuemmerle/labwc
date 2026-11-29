@@ -11,6 +11,7 @@
 #include "common/scene-helpers.h"
 #include "config/rcxml.h"
 #include "dnd.h"
+#include "ipc.h"
 #include "labwc.h"
 #include "layers.h"
 #include "node.h"
@@ -167,6 +168,7 @@ desktop_focus_view_internal(struct view *view, bool raise, bool allow_delay)
 	 */
 	struct view *dialog = view_get_modal_dialog(view);
 	set_or_offer_focus(dialog ? dialog : view);
+	ipc_event_window("focus", view);
 
 	show_desktop_reset();
 }

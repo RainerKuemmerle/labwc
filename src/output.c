@@ -29,6 +29,7 @@
 #include "common/scene-helpers.h"
 #include "common/string-helpers.h"
 #include "config/rcxml.h"
+#include "ipc.h"
 #include "labwc.h"
 #include "layers.h"
 #include "node.h"
@@ -311,6 +312,7 @@ handle_output_destroy(struct wl_listener *listener, void *data)
 	wl_list_remove(&output->destroy.link);
 	wl_list_remove(&output->request_state.link);
 	seat_output_layout_changed(seat);
+	ipc_event_output("destroy");
 
 	for (size_t i = 0; i < ARRAY_SIZE(output->layer_tree); i++) {
 		wlr_scene_node_destroy(&output->layer_tree[i]->node);
@@ -767,6 +769,7 @@ handle_new_output(struct wl_listener *listener, void *data)
 	}
 
 	do_output_layout_change();
+	ipc_event_output("new");
 }
 
 static void output_manager_init(void);
