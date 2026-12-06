@@ -1,0 +1,13 @@
+Package: labwc-dbgsym
+Package-Type: ddeb
+Source: labwc
+Version: 0.20.3-1
+Auto-Built-Package: debug-symbols
+Architecture: amd64
+Maintainer: Lab Wayland Compositor Team <team+labwc@tracker.debian.org>
+Installed-Size: 1244
+Depends: labwc (= 0.20.3-1)
+Section: debug
+Priority: optional
+Description: debug symbols for labwc
+Build-Ids: 675c4394c8028b7eea045f7e229038c3a86d2934 714433df790d7cb768b12a68427186fa9d2f9d82 f9a84a739743cf51e817989da3e44c04fc2e27e7

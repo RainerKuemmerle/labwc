@@ -1,0 +1,20 @@
+Package: labwc
+Version: 0.20.3-1
+Architecture: amd64
+Maintainer: Lab Wayland Compositor Team <team+labwc@tracker.debian.org>
+Installed-Size: 964
+Depends: libc6 (>= 2.38), libcairo2 (>= 1.14.0), libglib2.0-0t64 (>= 2.68.0+git20210214), libinput10 (>= 1.28.0), libjson-c5 (>= 0.15), libpango-1.0-0 (>= 1.44.3), libpangocairo-1.0-0 (>= 1.22.0), libpixman-1-0 (>= 0.19.6), libpng16-16t64 (>= 1.6.46), librsvg2-2 (>= 2.46.0), libsfdo0 (>= 0.1.4), libwayland-client0 (>= 1.20.0), libwayland-cursor0 (>= 1.0.2), libwayland-server0 (>= 1.23.0), libwlroots-0.20 (>= 0.20.0~), libxcb-ewmh2 (>= 0.4.2), libxcb1, libxkbcommon0 (>= 1.0.0), libxml2-16 (>= 2.14.1)
+Suggests: foot | alacritty | x-terminal-emulator, kanshi, mako-notifier, swaybg, swayidle, waybar, xwayland
+Section: x11
+Priority: optional
+Homepage: https://labwc.github.io/
+Description: window-stacking Wayland compositor
+ Labwc is a wlroots-based window-stacking compositor for wayland, inspired by
+ openbox.
+ .
+ It is light-weight and independent with a focus on simply stacking windows
+ well and rendering some window decorations. It takes a no-bling/frills
+ approach and says no to features such as icons (except window buttons),
+ animations, decorative gradients and any other options not required to
+ reasonably render common themes. It relies on clients for panels, screenshots,
+ wallpapers and so on to create a full desktop environment.
