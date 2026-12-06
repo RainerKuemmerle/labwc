@@ -207,7 +207,16 @@ static void
 ipc_send_reply_json(struct ipc_client *client, uint32_t type,
 	struct json_object *obj)
 {
+	if (!obj) {
+		wlr_log(WLR_ERROR, "IPC: unable to serialize reply");
+		return;
+	}
 	const char *str = json_object_to_json_string(obj);
+	if (!str) {
+		wlr_log(WLR_ERROR, "IPC: unable to serialize reply");
+		json_object_put(obj);
+		return;
+	}
 	ipc_send_reply(client, type, str, strlen(str));
 	json_object_put(obj);
 }
