@@ -1606,6 +1606,7 @@ view_toggle_visible_on_all_workspaces(struct view *view)
 	assert(view);
 	view->visible_on_all_workspaces = !view->visible_on_all_workspaces;
 	ssd_update_geometry(view->ssd);
+	ipc_event_window("move", view);
 }
 
 void
@@ -1624,6 +1625,7 @@ view_move_to_workspace(struct view *view, struct workspace *workspace)
 		} else {
 			view_set_suspended(view, false);
 		}
+		ipc_event_window("move", view);
 	}
 }
 

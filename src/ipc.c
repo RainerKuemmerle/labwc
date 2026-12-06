@@ -845,6 +845,10 @@ ipc_json_view_node(struct view *view)
 	}
 	json_object_object_add(obj, "pid", json_object_new_int(pid));
 
+	json_object_object_add(obj, "workspace",
+		view->workspace
+			? json_object_new_string(view->workspace->name)
+			: json_object_new_null());
 	json_object_object_add(obj, "visible",
 		json_object_new_boolean(view->mapped
 			&& view->workspace == server.workspaces.current));
