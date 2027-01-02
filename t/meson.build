@@ -41,3 +41,15 @@ foreach t : tests
     is_parallel: false,
   )
 endforeach
+
+test(
+  'test_ipc',
+  executable(
+    'test_ipc',
+    sources: 'ipc.c',
+    dependencies: [dep_cmocka, jsonc],
+  ),
+  args: [meson.project_build_root() / meson.project_name()],
+  is_parallel: false,
+  timeout: 90,
+)

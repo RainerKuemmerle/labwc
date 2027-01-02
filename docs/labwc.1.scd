@@ -173,6 +173,12 @@ example: *LABWC_DEBUG_FOO=1 labwc*.
 	Enable logging of press and release events for bound keys (generally
 	key-combinations like *Ctrl-Alt-t*).
 
+*LABWC_IPC_SOCK*
+	Path to the IPC UNIX domain socket for the running labwc instance.
+	Set automatically by labwc at startup to
+	_$XDG_RUNTIME_DIR/labwc-ipc.<pid>.sock_ and exported to child
+	processes.
+
 # SEE ALSO
 
 labwc-actions(5), labwc-config(5), labwc-menu(5), labwc-theme(5)

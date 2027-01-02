@@ -23,6 +23,7 @@
 #include "input/ime.h"
 #include "input/tablet.h"
 #include "input/tablet-pad.h"
+#include "ipc.h"
 #include "input/input.h"
 #include "input/keyboard.h"
 #include "input/key-state.h"
@@ -50,6 +51,7 @@ input_device_destroy(struct wl_listener *listener, void *data)
 		wl_list_remove(&keyboard->key.link);
 		wl_list_remove(&keyboard->modifiers.link);
 		keyboard_cancel_keybind_repeat(keyboard);
+		ipc_input_changed();
 	}
 	free(input);
 }
@@ -589,6 +591,7 @@ seat_add_device(struct seat *seat, struct input *input)
 	wl_list_insert(&seat->inputs, &input->link);
 
 	seat_update_capabilities(seat);
+	ipc_input_changed();
 }
 
 static void
@@ -817,6 +820,8 @@ seat_reconfigure(void)
 			break;
 		}
 	}
+	/* The keymap may be a new one now */
+	ipc_input_changed();
 }
 
 void

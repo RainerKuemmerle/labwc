@@ -19,6 +19,7 @@
 #include "cycle.h"
 #include "foreign-toplevel/foreign.h"
 #include "input/keyboard.h"
+#include "ipc.h"
 #include "labwc.h"
 #include "menu/menu.h"
 #include "output.h"
@@ -1599,6 +1600,9 @@ view_toggle_visible_on_all_workspaces(struct view *view)
 	assert(view);
 	view->visible_on_all_workspaces = !view->visible_on_all_workspaces;
 	ssd_update_geometry(view->ssd);
+	if (view->mapped) {
+		ipc_event_window("sticky");
+	}
 }
 
 void
@@ -1616,6 +1620,9 @@ view_move_to_workspace(struct view *view, struct workspace *workspace)
 			}
 		} else {
 			view_set_suspended(view, false);
+		}
+		if (view->mapped) {
+			ipc_event_window("move");
 		}
 	}
 }

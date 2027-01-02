@@ -15,6 +15,7 @@
 #include "idle.h"
 #include "input/ime.h"
 #include "input/key-state.h"
+#include "ipc.h"
 #include "labwc.h"
 #include "menu/menu.h"
 #include "session-lock.h"
@@ -147,6 +148,7 @@ handle_modifiers(struct wl_listener *listener, void *data)
 	struct wlr_keyboard *wlr_keyboard = keyboard->wlr_keyboard;
 
 	key_state_indicator_update(seat);
+	ipc_input_changed();
 
 	if (server.input_mode == LAB_INPUT_STATE_MOVE) {
 		/* Any change to the modifier state re-enable region snap */
